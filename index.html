@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WGarden Pohsarang – Villa & Venue Wedding di Kediri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1812;--bg2:#15231b;--sand:#e3cfab;--ink:#1b2219;--tx:#f1e9d8;--mut:#a7b3a4;--line:rgba(241,233,216,.16);--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px)}
+p{margin:0}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:15px;cursor:pointer;background:none;color:var(--tx);font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{border-color:var(--sand)}
+.btn.sand{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.btn.sand:hover{background:#efdfc2}
+.btn .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--ink);margin-right:-12px}
+.btn.sand .ar{background:var(--ink);color:var(--sand)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.tag{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mut);margin-bottom:26px}
+.tag::after{content:"";width:64px;height:1px;background:var(--line)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+header.solid{background:rgba(14,24,18,.92);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:22px;line-height:1.1}
+.logo small{display:block;font:500 10px var(--sans);letter-spacing:.22em;color:var(--sand);text-transform:uppercase}
+.menu{display:flex;gap:6px;align-items:center}
+.menu a.l{padding:8px 16px;border-radius:999px;font-size:14px}
+.menu a.l:hover{background:rgba(255,255,255,.08)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--tx);width:44px;height:44px;border-radius:50%;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:max(680px,100svh);display:flex;align-items:flex-end;padding:120px 0 40px;overflow:hidden;border-radius:0 0 28px 28px}
+.hero>img,.hero>.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>.shade{background:linear-gradient(180deg,rgba(14,24,18,.55) 0%,rgba(14,24,18,.1) 40%,rgba(14,24,18,.85) 100%),linear-gradient(90deg,rgba(14,24,18,.6),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);max-width:11ch}
+.hero .sub{margin:22px 0 28px;max-width:40ch;color:#e6dfcf;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.feat{display:flex;gap:16px;align-items:center;padding:14px;border-radius:20px;background:rgba(21,35,27,.72);backdrop-filter:blur(12px);border:1px solid var(--line);justify-self:end;width:min(380px,100%)}
+.feat img{width:92px;height:76px;object-fit:cover;border-radius:12px}
+.feat small{color:var(--mut);font-size:12px}
+.feat strong{display:block;font:400 22px var(--serif)}
+.feat .btn{margin-left:auto;padding:0;width:44px;height:44px;justify-content:center;border-radius:50%;background:var(--sand);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-size:14px;color:#e6dfcf}
+.chips span{display:flex;align-items:center;gap:10px}
+.chips i{width:6px;height:6px;border-radius:50%;background:var(--sand)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}
+.about .l p{margin:22px 0 28px;color:var(--mut);max-width:44ch}
+.about .r h3{font-size:clamp(24px,3vw,34px);color:var(--sand)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.stats div{padding:24px 16px 0 0}
+.stats div+div{padding-left:20px;border-left:1px solid var(--line)}
+.stats b{display:block;font:400 clamp(30px,4vw,44px) var(--serif)}
+.stats span{font-size:13px;color:var(--mut)}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.why .card{background:var(--sand);color:var(--ink);border-radius:28px;padding:clamp(28px,4vw,48px)}
+.why .card h2{font-size:clamp(28px,3.4vw,40px);padding-bottom:18px;border-bottom:1px solid rgba(27,34,25,.35);display:inline-block;margin-bottom:12px}
+.why ul{list-style:none;margin:0;padding:0}
+.why li{display:flex;gap:16px;padding:18px 0}
+.why li i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(27,34,25,.12);display:grid;place-items:center;font:normal 500 18px var(--serif)}
+.why li b{display:block;font-weight:600}
+.why li p{font-size:14px;opacity:.78}
+.why>img{width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:28px}
+
+/* villas */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:42ch;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.v{background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.v img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.v .b{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.v h3{font-size:27px}
+.v ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.v li{font-size:13px;color:var(--mut);padding:4px 12px;border:1px solid var(--line);border-radius:999px}
+.v .pr{margin-top:auto;padding-top:8px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v .pr b{font:400 26px var(--serif);color:var(--sand)}
+.v .pr small{display:block;color:var(--mut);font-size:12px}
+.v.wed{grid-column:1/-1;flex-direction:row;background:var(--sand);color:var(--ink);border:0}
+.v.wed img{width:48%;aspect-ratio:auto;min-height:340px}
+.v.wed .b{padding:clamp(28px,4vw,52px);justify-content:center}
+.v.wed li{color:#3b4538;border-color:rgba(27,34,25,.3)}
+.v.wed .pr b{color:var(--ink)}
+.v.wed .pr small{color:#4d5a49}
+.v.wed .btn.sand{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.v.wed .btn.sand .ar{background:var(--sand);color:var(--ink)}
+.v.wed p{opacity:.8;max-width:46ch}
+
+/* experience */
+.exp{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center}
+.exp h2{color:var(--sand);margin-bottom:28px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.ft p,.ft a{color:var(--mut);font-size:14px;display:block;margin-top:8px}
+.ft a:hover{color:var(--sand)}
+.ft h4{margin:0;font:600 14px var(--sans)}
+.copy{margin-top:40px;font-size:13px;color:var(--mut)}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:900px){
+ .burger{display:block}
+ .menu{position:absolute;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 24px;background:rgba(14,24,18,.97);border-bottom:1px solid var(--line);display:none}
+ .menu.open{display:flex}
+ .menu a.l{padding:14px 8px;border-radius:0;border-bottom:1px solid var(--line)}
+ .menu .btn{margin-top:14px;justify-content:center}
+ .hero .wrap,.about,.why,.exp,.ft{grid-template-columns:1fr}
+ .feat{justify-self:stretch;width:100%}
+ .v.wed{flex-direction:column}.v.wed img{width:100%;min-height:240px;aspect-ratio:16/10}
+ .why>img{min-height:260px}
+}
+@media (max-width:480px){.stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:1px solid var(--line);margin-top:20px;padding-left:0}.hero{border-radius:0 0 20px 20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!--
+=====================================================================
+ PANDUAN EDIT UNTUK CLIENT
+ Semua teks, gambar, harga, fasilitas & nomor WhatsApp ada di blok
+ "CONFIG" di bawah ini. Cukup ubah teks di dalam tanda kutip " ".
+ Tidak perlu menyentuh bagian lain.
+ • Gambar: isi dengan nama file (mis. "foto/villa-bali.jpg") atau link
+   gambar. Jika dikosongkan, tampil gambar pengganti otomatis.
+ • Menambah villa: salin satu blok { ... }, lalu tempel di daftar villa.
+=====================================================================
+-->
+<script>
+const CONFIG = {
+  // ===== WHATSAPP (isi nomor tanpa +, tanpa spasi, awali 62) =====
+  whatsapp: "6285150893788",
+  pesanUmum: "Halo WGarden Pohsarang, saya ingin bertanya tentang villa.",
+  pesanBooking: "Halo WGarden Pohsarang, saya ingin booking {villa}. Apakah tersedia?",
+  pesanWedding: "Halo WGarden Pohsarang, saya ingin tanya paket venue wedding.",
+
+  // ===== UMUM =====
+  nama: "WGarden",
+  namaKecil: "Pohsarang",
+  menu: { beranda: "Beranda", tentang: "Tentang", villa: "Villa", wedding: "Wedding", kontak: "Kontak" },
+  tombolBooking: "Booking Villa",
+  tombolWA: "Chat WhatsApp",
+
+  // ===== HERO =====
+  hero: {
+    gambar: "header.png",
+    judul: "Menginap di Tengah Asrinya Kediri",
+    deskripsi: "Villa dengan taman luas, udara sejuk, dan suasana tenang di Pohsarang untuk liburan keluarga yang berkesan.",
+    tombolUtama: "Lihat Pilihan Villa",
+    lokasiLabel: "Lokasi Kami",
+    lokasiNama: "WGarden Pohsarang",
+    lokasiAlamat: "Pohsarang, Kediri",
+    lokasiGambar: "maps.png",
+    lokasiLink: "https://maps.app.goo.gl/BY41GQAmUyv2jSN68",
+    keunggulan: ["5 Villa Pilihan", "Taman Luas & Asri", "Nyaman untuk Keluarga", "Booking Mudah via WhatsApp"]
+  },
+
+  // ===== TENTANG =====
+  tentang: {
+    label: "Tentang Kami",
+    judul: "Misi kami: membuat setiap liburan terasa seperti pulang.",
+    deskripsi: "WGarden Pohsarang menghadirkan lima villa dengan gaya berbeda dalam satu kompleks hijau. Setiap villa dirawat agar nyaman, bersih, dan privat untuk Anda dan keluarga.",
+    tombol: "Lihat Villa",
+    kutipan: "Kami menyiapkan tempat menginap yang hangat, di mana kenyamanan bertemu alam.",
+    statistik: [
+      { angka: "5", label: "Villa Berbeda Gaya" },
+      { angka: "1000+", label: "Tamu Puas" },
+      { angka: "4.9", label: "Rating Tamu" }
+    ]
+  },
+
+  // ===== KENAPA KAMI =====
+  kenapa: {
+    judul: "Mengapa Tamu Memilih WGarden",
+    gambar: "mengapa.png",
+    poin: [
+      { judul: "Villa Terawat", teks: "Kebersihan dan kondisi tiap villa kami cek rutin sebelum Anda tiba." },
+      { judul: "Lokasi Tenang", teks: "Jauh dari bising kota, dikelilingi taman dan udara segar Pohsarang." },
+      { judul: "Pelayanan Ramah", teks: "Tim kami siap membantu lewat WhatsApp sebelum dan selama Anda menginap." }
+    ]
+  },
+
+  // ===== VILLA =====
+  villaJudul: "Pilih Villa Anda",
+  villaDeskripsi: "Lima gaya villa dengan harga per malam. Tekan Booking Villa untuk lanjut ke WhatsApp.",
+  satuanHarga: "/ malam",
+  villa: [
+    { nama: "Villa Bali",       harga: 1000000, gambar: "bali.png", fasilitas: ["4 Persons", "King Size Bedroom", "2 Extra Bed", "Water Heater", "Jacuzzi", "Full AC", "Mini Speaker", "Kitchen", "Balcony", "Refrigerator", "Breakfast", "etc."] },
+    { nama: "Villa Joglo",      harga: 750000,  gambar: "joglo.png", fasilitas: ["2 Persons", "Twin Bed", "Water Heater", "Jacuzzi", "Full AC", "Breakfast", "Mini Speaker", "Mini Refrigerator", "Breakfast", "etc."] },
+    { nama: "Villa Industrial", harga: 750000,  gambar: "industrial.png", fasilitas: ["2 Persons", "Twin Bed", "Water Heater", "Jacuzzi", "Full AC", "Breakfast", "Mini Speaker", "Mini Refrigerator", "Rooftop", "Breakfast", "etc."] },
+    { nama: "Villa Segitiga",   harga: 500000,  gambar: "segitiga.png", fasilitas: ["2 Persons", "Twin Bed", "Water Heater", "Jacuzzi", "Full AC", "Breakfast", "Mini Speaker", "Mini Refrigerator", "Breakfast", "etc."] },
+    { nama: "Villa Lumbung",    harga: 500000,  gambar: "lumbung.png", fasilitas: ["2 Persons", "Twin Bed", "Water Heater", "Jacuzzi", "Full AC", "Breakfast", "Mini Speaker", "Mini Refrigerator", "Breakfast", "etc."] }
+  ],
+
+  // ===== WEDDING =====
+  wedding: {
+    judul: "Venue Wedding di Taman Pohsarang",
+    deskripsi: "Rayakan hari istimewa Anda dengan latar taman hijau dan villa sebagai ruang rias serta penginapan keluarga.",
+    labelHarga: "Mulai dari",
+    harga: 10000000,
+    gambar: "venue.png",
+    fasilitas: ["Full AC", "Lift", "2 Room Preparation", "Nature View", "Stage", "etc."],
+    tombol: "Tanya Paket Wedding"
+  },
+
+  // ===== PENGALAMAN =====
+  pengalaman: {
+    label: "Pengalaman",
+    teks: "Rasakan suasana pagi yang berkabut, malam yang tenang, dan waktu berkualitas bersama orang tersayang.",
+    judul: "Bangun dengan kicau burung, tutup hari di bawah langit penuh bintang.",
+    tombol: "Lihat Villa"
+  },
+
+  // ===== FOOTER =====
+  footer: {
+    deskripsi: "Villa & venue wedding di Pohsarang, Kediri, Jawa Timur.",
+    alamat: "Pohsarang, Kediri, Jawa Timur",
+    instagram: "https://instagram.com/wgarden_puhsarang",
+    hakCipta: "© 2026 WGarden Pohsarang. Seluruh hak cipta dilindungi."
+  }
+};
+</script>
+
+<header id="top"><div class="wrap nav">
+  <a href="#beranda" class="logo"><span data-t="nama"></span><small data-t="namaKecil"></small></a>
+  <button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <nav class="menu" id="menu">
+    <a class="l" href="#beranda" data-t="menu.beranda"></a>
+    <a class="l" href="#villa" data-t="menu.villa"></a>
+    <a class="l" href="#tentang" data-t="menu.tentang"></a>
+    <a class="l" href="#wedding" data-t="menu.wedding"></a>
+    <a class="l" href="#kontak" data-t="menu.kontak"></a>
+    <a class="btn sand" data-wa="umum" data-t="tombolWA"></a>
+  </nav>
+</div></header>
+
+<section class="hero" id="beranda">
+  <img data-img="hero.gambar" data-ph="Foto utama villa" alt="Suasana WGarden Pohsarang">
+  <div class="shade"></div>
+  <div class="wrap">
+    <div>
+      <h1 data-t="hero.judul"></h1>
+      <p class="sub" data-t="hero.deskripsi"></p>
+      <div class="cta">
+        <a class="btn sand" href="#villa" data-t="hero.tombolUtama"></a>
+        <a class="btn" data-wa="umum" data-t="tombolWA"></a>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <a class="feat" id="mapcard" target="_blank" rel="noopener" aria-label="Buka lokasi di Google Maps">
+      <img data-img="hero.lokasiGambar" data-ph="Peta lokasi" alt="">
+      <div><small data-t="hero.lokasiLabel"></small><strong data-t="hero.lokasiNama"></strong><small data-t="hero.lokasiAlamat"></small></div>
+      <span class="btn">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="tentang"><div class="wrap about">
+  <div class="l">
+    <div class="tag" data-t="tentang.label"></div>
+    <h2 data-t="tentang.judul"></h2>
+    <p data-t="tentang.deskripsi"></p>
+    <a class="btn" href="#villa"><span data-t="tentang.tombol"></span><span class="ar">→</span></a>
+  </div>
+  <div class="r">
+    <h3 data-t="tentang.kutipan"></h3>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></section>
+
+<section class="wrap why" style="padding-bottom:clamp(64px,9vw,120px)">
+  <div class="card">
+    <h2 data-t="kenapa.judul"></h2>
+    <ul id="poin"></ul>
+  </div>
+  <img data-img="kenapa.gambar" data-ph="Foto taman & villa" alt="Taman WGarden">
+</section>
+
+<section class="sec" id="villa" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <h2 data-t="villaJudul"></h2>
+    <p data-t="villaDeskripsi"></p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec" id="pengalaman" style="padding-top:0"><div class="wrap exp">
+  <div>
+    <div class="tag" data-t="pengalaman.label"></div>
+    <p class="mut" data-t="pengalaman.teks" style="max-width:34ch"></p>
+  </div>
+  <div>
+    <h2 data-t="pengalaman.judul"></h2>
+    <div style="margin-top:28px"><a class="btn" href="#villa"><span data-t="pengalaman.tombol"></span><span class="ar">→</span></a></div>
+  </div>
+</div></section>
+
+<footer id="kontak"><div class="wrap">
+  <div class="ft">
+    <div><div class="logo"><span data-t="nama"></span><small data-t="namaKecil"></small></div><p data-t="footer.deskripsi"></p></div>
+    <div><h4>Kontak</h4><a data-wa="umum" data-t="tombolWA" href="#"></a><a id="maplink" target="_blank" rel="noopener" data-t="footer.alamat"></a></div>
+    <div><h4>Ikuti Kami</h4><a id="ig" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="copy" data-t="footer.hakCipta"></div>
+</div></footer>
+
+<a class="wa" data-wa="umum" aria-label="Chat WhatsApp" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-5.6-4.9c-1.3-1.7-1.6-3.2-1.2-4.4.2-.6.8-1.1 1.2-1.1h.4c.2 0 .4 0 .5.4l.8 2c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .5.4.7 1.3 1.7 2.4 2.2.3.2.5.1.6-.1l.7-.9c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.2.4.3.1.2.1.8-.2 1.5Z"/></svg></a>
+
+<script>
+const C = CONFIG;
+const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), C);
+const rp = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
+const wa = (tpl, vars = {}) => {
+  const text = tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return 'https://wa.me/' + String(C.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const palettes = [['#2d4a38', '#0e1812'], ['#4a3b27', '#17120b'], ['#33423a', '#0f1713'], ['#3c4a2e', '#10160b'], ['#4a4231', '#16130c']];
+function placeholder(label, i = 0) {
+  const [a, b] = palettes[i % palettes.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><path d="M0 460 280 280 460 390 600 300 800 440V600H0Z" fill="#e3cfab" fill-opacity=".1"/><text x="400" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#e3cfab" fill-opacity=".7">${esc(label)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function setImg(el, src, label, i) {
+  const ph = placeholder(label, i);
+  el.onerror = () => { el.onerror = null; el.src = ph; };
+  el.src = src || ph;
+}
+
+// teks statis
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = get(el.dataset.t); });
+document.querySelectorAll('[data-img]').forEach((el, i) => setImg(el, get(el.dataset.img), el.dataset.ph, i));
+document.querySelectorAll('[data-wa="umum"]').forEach((el) => { el.href = wa(C.pesanUmum); el.target = '_blank'; el.rel = 'noopener'; });
+document.getElementById('ig').href = C.footer.instagram;
+document.getElementById('mapcard').href = C.hero.lokasiLink;
+document.getElementById('maplink').href = C.hero.lokasiLink;
+
+// daftar
+document.getElementById('chips').innerHTML = C.hero.keunggulan.map((t) => `<span><i></i>${esc(t)}</span>`).join('');
+document.getElementById('stats').innerHTML = C.tentang.statistik.map((s) => `<div><b>${esc(s.angka)}</b><span>${esc(s.label)}</span></div>`).join('');
+document.getElementById('poin').innerHTML = C.kenapa.poin.map((p, i) => `<li><i>${i + 1}</i><div><b>${esc(p.judul)}</b><p>${esc(p.teks)}</p></div></li>`).join('');
+
+// villa
+const grid = document.getElementById('grid');
+C.villa.forEach((v, i) => {
+  const el = document.createElement('article');
+  el.className = 'v';
+  el.innerHTML = `<img alt="${esc(v.nama)}"><div class="b"><h3>${esc(v.nama)}</h3><ul>${v.fasilitas.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><div class="pr"><div><b>${rp(v.harga)}</b><small>${esc(C.satuanHarga)}</small></div><a class="btn sand" target="_blank" rel="noopener" href="${wa(C.pesanBooking, { villa: v.nama, harga: rp(v.harga) })}">${esc(C.tombolBooking)}<span class="ar">→</span></a></div></div>`;
+  setImg(el.querySelector('img'), v.gambar, v.nama, i);
+  grid.appendChild(el);
+});
+
+// wedding
+const w = C.wedding;
+const we = document.createElement('article');
+we.className = 'v wed'; we.id = 'wedding';
+we.innerHTML = `<img alt="${esc(w.judul)}"><div class="b"><h3 style="font-size:clamp(28px,3.6vw,40px)">${esc(w.judul)}</h3><p>${esc(w.deskripsi)}</p><ul>${w.fasilitas.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><div class="pr"><div><small>${esc(w.labelHarga)}</small><b>${rp(w.harga)}</b></div><a class="btn sand" target="_blank" rel="noopener" href="${wa(C.pesanWedding, { harga: rp(w.harga) })}">${esc(w.tombol)}<span class="ar">→</span></a></div></div>`;
+setImg(we.querySelector('img'), w.gambar, 'Venue Wedding', 2);
+grid.appendChild(we);
+
+// navigasi
+const hd = document.getElementById('top'), menu = document.getElementById('menu'), bg = document.querySelector('.burger');
+addEventListener('scroll', () => hd.classList.toggle('solid', scrollY > 40), { passive: true });
+bg.onclick = () => { const o = menu.classList.toggle('open'); bg.setAttribute('aria-expanded', o); };
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.classList.remove('open'); bg.setAttribute('aria-expanded', false); } });
+</script>
+</body>
+</html>
